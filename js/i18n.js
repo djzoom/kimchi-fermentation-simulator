@@ -1350,11 +1350,22 @@ window.KimchiSim.i18n = (function () {
     return currentLang;
   }
 
+  function detectBrowserLang() {
+    var langs = (navigator.languages || [navigator.language || '']);
+    if (typeof langs === 'string') langs = [langs];
+    for (var i = 0; i < langs.length; i++) {
+      var code = langs[i].toLowerCase().split('-')[0];
+      if (langOrder.indexOf(code) >= 0) return code;
+    }
+    return 'en';
+  }
+
   function loadSaved() {
     try {
       var saved = localStorage.getItem('kimchi-lang');
-      if (langOrder.indexOf(saved) >= 0) currentLang = saved;
+      if (langOrder.indexOf(saved) >= 0) { currentLang = saved; return; }
     } catch (e) {}
+    currentLang = detectBrowserLang();
   }
 
   return {
